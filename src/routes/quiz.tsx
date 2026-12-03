@@ -61,22 +61,37 @@ function lerRespostas(): Respostas {
 
 /* ───────────── Imagem da obra, com recuperação e aviso honesto ───────────── */
 
+type ImagemLocal = {
+  src: string;
+  pagina: string;
+  arquivo: string;
+  autor?: string;
+  licenca?: string;
+} | null;
+
+/** Cópias salvas no site pelo workflow "Baixar imagens do quiz" (índice = questão). */
+const locais = imagensLocais as ImagemLocal[];
+
 function ObraImagem({
+  indice,
   obra,
   mapa,
   variante,
 }: {
+  indice: number;
   obra: ObraQuiz;
   mapa: Record<string, ImagemResolvida | null> | null;
   variante: "card" | "modal";
 }) {
+  const [localFalhou, setLocalFalhou] = useState(false);
   const [arquivoFalhou, setArquivoFalhou] = useState(false);
   const [artigoFalhou, setArtigoFalhou] = useState(false);
 
+  const local = !localFalhou ? locais[indice] : null;
   const doArquivo =
     obra.arquivo && !arquivoFalhou ? commonsArquivo(obra.arquivo) : null;
   const doArtigo = mapa && !artigoFalhou ? imagemPorArtigos(obra, mapa) : null;
-  const imagem = doArquivo ?? doArtigo;
+  const imagem = local ?? doArquivo ?? doArtigo;
   const carregando = !imagem && !mapa && !artigoFalhou;
 
   const altura = variante === "card" ? "h-52" : "max-h-[52vh] min-h-56";
@@ -90,7 +105,11 @@ function ObraImagem({
         loading={variante === "card" ? "lazy" : "eager"}
         referrerPolicy="no-referrer"
         onError={() =>
-          doArquivo ? setArquivoFalhou(true) : setArtigoFalhou(true)
+          local
+            ? setLocalFalhou(true)
+            : doArquivo
+              ? setArquivoFalhou(true)
+              : setArtigoFalhou(true)
         }
         className={`w-full bg-secondary object-contain ${variante === "card" ? "h-52" : "max-h-[52vh]"}`}
       />
@@ -115,9 +134,12 @@ function ObraImagem({
 }
 
 function linkFonte(
+  indice: number,
   obra: ObraQuiz,
   mapa: Record<string, ImagemResolvida | null> | null,
 ) {
+  const local = locais[indice];
+  if (local) return local.pagina;
   if (obra.arquivo) return commonsArquivo(obra.arquivo).pagina;
   const r = mapa ? imagemPorArtigos(obra, mapa) : null;
   if (r) return r.pagina;
@@ -311,7 +333,12 @@ function Quiz() {
                 className="group flex flex-col overflow-hidden rounded-sm border border-border bg-card text-left transition hover:-translate-y-0.5 hover:border-primary/60 hover:shadow-md"
               >
                 <figure className="relative">
-                  <ObraImagem obra={q.obra} mapa={mapa} variante="card" />
+                  <ObraImagem
+                    indice={i}
+                    obra={q.obra}
+                    mapa={mapa}
+                    variante="card"
+                  />
                   <figcaption className="line-clamp-2 border-t border-border px-4 py-2 text-xs text-muted-foreground">
                     {q.obra.legenda}
                   </figcaption>
@@ -348,11 +375,10 @@ function Quiz() {
         )}
 
         <p className="mt-10 max-w-3xl text-xs text-muted-foreground">
-          Imagens do Wikimedia Commons, carregadas diretamente da fonte (é
-          preciso conexão com a internet); o link “Fonte, autoria e licença” em
-          cada questão leva à página do arquivo. Nenhuma imagem é trocada por
-          obra de outro período: se não carregar, a legenda permanece. O
-          progresso fica salvo apenas neste navegador.
+          Imagens do Wikimedia Commons, com autoria e licença indicadas; o link
+          “Fonte, autoria e licença” em cada questão leva à página do arquivo.
+          Nenhuma imagem é trocada por obra de outro período: se não carregar, a
+          legenda permanece. O progresso fica salvo apenas neste navegador.
         </p>
       </section>
 
@@ -420,7 +446,8 @@ function Questao({
   const [conferida, setConferida] = useState(resposta !== undefined);
   const [aviso, setAviso] = useState(false);
   const acertou = escolha === q.correta;
-  const fonte = linkFonte(q.obra, mapa);
+  const fonte = linkFonte(indice, q.obra, mapa);
+  const credito = locais[indice];
 
   useEffect(() => {
     const tecla = (e: KeyboardEvent) => e.key === "Escape" && onFechar();
@@ -465,9 +492,22 @@ function Questao({
         </div>
 
         <figure className="mt-5 overflow-hidden rounded-sm border border-border">
-          <ObraImagem obra={q.obra} mapa={mapa} variante="modal" />
+          <ObraImagem
+            indice={indice}
+            obra={q.obra}
+            mapa={mapa}
+            variante="modal"
+          />
           <figcaption className="flex flex-wrap items-baseline justify-between gap-2 border-t border-border px-4 py-3 text-sm">
-            <span className="font-medium">{q.obra.legenda}</span>
+            <span>
+              <span className="font-medium">{q.obra.legenda}</span>
+              {credito && (credito.autor || credito.licenca) && (
+                <span className="mt-1 block text-xs text-muted-foreground">
+                  Foto/reprodução:{" "}
+                  {[credito.autor, credito.licenca].filter(Boolean).join(" · ")}
+                </span>
+              )}
+            </span>
             {fonte && (
               <a
                 href={fonte}

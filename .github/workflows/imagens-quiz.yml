@@ -1,0 +1,28 @@
+name: Baixar imagens do quiz
+
+# Baixa do Wikimedia Commons as imagens das obras do /quiz e as salva no repositório,
+# com autoria e licença. Rode pela aba Actions sempre que mudar as obras do quiz.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  baixar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Baixar imagens
+        run: node scripts/baixar-imagens-quiz.mjs
+      - name: Salvar no repositório
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/quiz src/data/quiz-imagens.json
+          git diff --cached --quiet && echo "Nada mudou." && exit 0
+          git commit -m "Quiz: imagens das obras baixadas do Wikimedia Commons"
+          git push
