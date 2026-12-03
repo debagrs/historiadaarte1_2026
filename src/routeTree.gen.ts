@@ -14,6 +14,7 @@ import { Route as AvaliacaoRouteImport } from './routes/avaliacao'
 import { Route as BibliografiaRouteImport } from './routes/bibliografia'
 import { Route as MetodologiaRouteImport } from './routes/metodologia'
 import { Route as ProjetosRouteImport } from './routes/projetos'
+import { Route as QuizRouteImport } from './routes/quiz'
 import { Route as AulasIndexRouteImport } from './routes/aulas.index'
 import { Route as AulasNumeroRouteImport } from './routes/aulas.$numero'
 
@@ -42,6 +43,11 @@ const ProjetosRoute = ProjetosRouteImport.update({
   path: '/projetos',
   getParentRoute: () => rootRouteImport,
 } as any)
+const QuizRoute = QuizRouteImport.update({
+  id: '/quiz',
+  path: '/quiz',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AulasIndexRoute = AulasIndexRouteImport.update({
   id: '/aulas/',
   path: '/aulas/',
@@ -59,6 +65,7 @@ export interface FileRoutesByFullPath {
   '/bibliografia': typeof BibliografiaRoute
   '/metodologia': typeof MetodologiaRoute
   '/projetos': typeof ProjetosRoute
+  '/quiz': typeof QuizRoute
   '/aulas/$numero': typeof AulasNumeroRoute
   '/aulas/': typeof AulasIndexRoute
 }
@@ -68,6 +75,7 @@ export interface FileRoutesByTo {
   '/bibliografia': typeof BibliografiaRoute
   '/metodologia': typeof MetodologiaRoute
   '/projetos': typeof ProjetosRoute
+  '/quiz': typeof QuizRoute
   '/aulas/$numero': typeof AulasNumeroRoute
   '/aulas': typeof AulasIndexRoute
 }
@@ -78,6 +86,7 @@ export interface FileRoutesById {
   '/bibliografia': typeof BibliografiaRoute
   '/metodologia': typeof MetodologiaRoute
   '/projetos': typeof ProjetosRoute
+  '/quiz': typeof QuizRoute
   '/aulas/$numero': typeof AulasNumeroRoute
   '/aulas/': typeof AulasIndexRoute
 }
@@ -89,6 +98,7 @@ export interface FileRouteTypes {
     | '/bibliografia'
     | '/metodologia'
     | '/projetos'
+    | '/quiz'
     | '/aulas/$numero'
     | '/aulas/'
   fileRoutesByTo: FileRoutesByTo
@@ -98,6 +108,7 @@ export interface FileRouteTypes {
     | '/bibliografia'
     | '/metodologia'
     | '/projetos'
+    | '/quiz'
     | '/aulas/$numero'
     | '/aulas'
   id:
@@ -107,6 +118,7 @@ export interface FileRouteTypes {
     | '/bibliografia'
     | '/metodologia'
     | '/projetos'
+    | '/quiz'
     | '/aulas/$numero'
     | '/aulas/'
   fileRoutesById: FileRoutesById
@@ -117,6 +129,7 @@ export interface RootRouteChildren {
   BibliografiaRoute: typeof BibliografiaRoute
   MetodologiaRoute: typeof MetodologiaRoute
   ProjetosRoute: typeof ProjetosRoute
+  QuizRoute: typeof QuizRoute
   AulasNumeroRoute: typeof AulasNumeroRoute
   AulasIndexRoute: typeof AulasIndexRoute
 }
@@ -158,6 +171,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProjetosRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/quiz': {
+      id: '/quiz'
+      path: '/quiz'
+      fullPath: '/quiz'
+      preLoaderRoute: typeof QuizRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/aulas/': {
       id: '/aulas/'
       path: '/aulas'
@@ -181,6 +201,7 @@ const rootRouteChildren: RootRouteChildren = {
   BibliografiaRoute: BibliografiaRoute,
   MetodologiaRoute: MetodologiaRoute,
   ProjetosRoute: ProjetosRoute,
+  QuizRoute: QuizRoute,
   AulasNumeroRoute: AulasNumeroRoute,
   AulasIndexRoute: AulasIndexRoute,
 }

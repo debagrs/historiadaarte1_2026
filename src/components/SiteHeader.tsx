@@ -8,6 +8,7 @@ const paginas = [
   { to: "/", label: "Início" },
   { to: "/aulas", label: "Aulas" },
   { to: "/projetos", label: "Projetos" },
+  { to: "/quiz", label: "Quiz" },
   { to: "/avaliacao", label: "Avaliação" },
   { to: "/metodologia", label: "Metodologia" },
   { to: "/bibliografia", label: "Bibliografia" },
@@ -24,7 +25,7 @@ export function SiteHeader() {
       <div className="mx-auto flex min-h-16 max-w-6xl items-center justify-between gap-4 px-5 py-3">
         <Link to="/" className="group flex min-w-0 items-baseline gap-2">
           <span className="truncate font-display text-xl font-semibold leading-none">História da Arte I</span>
-          <span className="hidden text-eyebrow text-muted-foreground sm:inline">UFSM · 2026/2</span>
+          <span className="hidden text-eyebrow text-muted-foreground xl:inline">UFSM · 2026/2</span>
         </Link>
 
         <nav className="hidden items-center gap-1 lg:flex">
