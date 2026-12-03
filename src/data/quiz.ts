@@ -77,6 +77,7 @@ export const questoes: QuestaoQuiz[] = [
     obra: {
       legenda:
         "Painel dos cavalos, caverna de Chauvet-Pont-d’Arc (Ardèche, França), c. 36.000–30.000 anos AP",
+      arquivo: "Chauvet´s cave horses.jpg",
       artigos: ["Chauvet Cave"],
     },
     pergunta:
@@ -100,6 +101,7 @@ export const questoes: QuestaoQuiz[] = [
     obra: {
       legenda:
         "Vênus de Willendorf, c. 25.000 a.C., calcário oolítico com ocre vermelho, 11 cm. Naturhistorisches Museum, Viena",
+      arquivo: "Venus von Willendorf 01.jpg",
       artigos: ["Venus of Willendorf"],
     },
     pergunta:
@@ -146,6 +148,7 @@ export const questoes: QuestaoQuiz[] = [
     obra: {
       legenda:
         "Bisão policromado, teto da caverna de Altamira (Cantábria, Espanha), c. 15.000 anos AP",
+      arquivo: "9 Bisonte Magdaleniense polícromo.jpg",
       artigos: ["Cave of Altamira"],
     },
     pergunta:
@@ -217,6 +220,7 @@ export const questoes: QuestaoQuiz[] = [
     obra: {
       legenda:
         "Zigurate de Ur (atual Iraque), c. século XXI a.C. — fachada parcialmente reconstruída no século XX",
+      arquivo: "Ancient ziggurat at Ali Air Base Iraq 2005.jpg",
       artigos: ["Ziggurat of Ur"],
     },
     pergunta:
@@ -358,6 +362,7 @@ export const questoes: QuestaoQuiz[] = [
     obra: {
       legenda:
         "Partenon, Acrópole de Atenas, 447–432 a.C. — Ictino, Calícrates e Fídias",
+      arquivo: "The Parthenon in Athens.jpg",
       artigos: ["Parthenon"],
     },
     pergunta:
@@ -474,6 +479,7 @@ export const questoes: QuestaoQuiz[] = [
     obra: {
       legenda:
         "Coluna de Trajano, Roma, 113 d.C. — friso helicoidal de cerca de 190 m sobre as guerras dácias",
+      arquivo: "Trajan column (Rome) September 2015-2.jpg",
       artigos: ["Trajan's Column"],
     },
     pergunta:
@@ -615,6 +621,7 @@ export const questoes: QuestaoQuiz[] = [
     obra: {
       legenda:
         "Santa Sofia, Constantinopla (Istambul), 532–537 — Antêmio de Trales e Isidoro de Mileto",
+      arquivo: "Hagia Sophia Mars 2013.jpg",
       artigos: ["Hagia Sophia"],
     },
     pergunta:
@@ -663,6 +670,7 @@ export const questoes: QuestaoQuiz[] = [
     obra: {
       legenda:
         "A Escola de Atenas, Rafael, 1509–1511, afresco. Stanza della Segnatura, Palácio Apostólico, Vaticano",
+      arquivo: '"The School of Athens" by Raffaello Sanzio da Urbino.jpg',
       artigos: ["The School of Athens"],
     },
     pergunta:
@@ -707,6 +715,7 @@ export const questoes: QuestaoQuiz[] = [
     obra: {
       legenda:
         "Homem Vitruviano, Leonardo da Vinci, c. 1490, pena e tinta sobre papel. Gallerie dell’Accademia, Veneza",
+      arquivo: "Da Vinci Vitruve Luc Viatour.jpg",
       artigos: ["Vitruvian Man"],
     },
     pergunta:
@@ -730,6 +739,7 @@ export const questoes: QuestaoQuiz[] = [
     obra: {
       legenda:
         "Primavera, Sandro Botticelli, c. 1480, têmpera sobre madeira. Galleria degli Uffizi, Florença",
+      arquivo: "Sandro Botticelli - La Primavera - Google Art Project.jpg",
       artigos: ["Primavera (Botticelli)"],
     },
     pergunta:
@@ -751,6 +761,7 @@ export const questoes: QuestaoQuiz[] = [
     eixo: "Representação",
     obra: {
       legenda: "A Escola de Atenas, Rafael, 1509–1511 — estrutura compositiva",
+      arquivo: '"The School of Athens" by Raffaello Sanzio da Urbino.jpg',
       artigos: ["The School of Athens"],
     },
     pergunta:
@@ -825,6 +836,7 @@ export const questoes: QuestaoQuiz[] = [
     obra: {
       legenda:
         "A Vocação de São Mateus, Caravaggio, 1599–1600, óleo sobre tela. Capela Contarelli, San Luigi dei Francesi, Roma",
+      arquivo: "Caravaggio — The Calling of Saint Matthew.jpg",
       artigos: ["The Calling of Saint Matthew"],
     },
     pergunta:
@@ -871,6 +883,8 @@ export const questoes: QuestaoQuiz[] = [
     obra: {
       legenda:
         "As Meninas, Diego Velázquez, 1656, óleo sobre tela. Museo del Prado, Madri",
+      arquivo:
+        "Las Meninas, by Diego Velázquez, from Prado in Google Earth.jpg",
       artigos: ["Las Meninas"],
     },
     pergunta:
@@ -919,6 +933,7 @@ export const questoes: QuestaoQuiz[] = [
     obra: {
       legenda:
         "O Balanço, Jean-Honoré Fragonard, c. 1767, óleo sobre tela. Wallace Collection, Londres",
+      arquivo: "Fragonard, The Swing.jpg",
       artigos: ["The Swing (Fragonard)"],
     },
     pergunta:
@@ -943,6 +958,8 @@ export const questoes: QuestaoQuiz[] = [
     obra: {
       legenda:
         "A Morte de Marat, Jacques-Louis David, 1793, óleo sobre tela. Museus Reais de Belas-Artes da Bélgica, Bruxelas",
+      arquivo:
+        "Jacques-Louis David - Marat assassinated - Google Art Project 2.jpg",
       artigos: ["The Death of Marat"],
     },
     pergunta:
@@ -1180,6 +1197,7 @@ export const questoes: QuestaoQuiz[] = [
     obra: {
       legenda:
         "Laocoonte e seus filhos, mármore, c. séc. I a.C.–I d.C. Museus Vaticanos — exemplo de “fórmula de páthos” estudada por Warburg",
+      arquivo: "Laocoon Pio-Clementino Inv1059-1064-1067.jpg",
       artigos: ["Laocoön and His Sons"],
     },
     pergunta:
