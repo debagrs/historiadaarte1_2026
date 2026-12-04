@@ -1,3 +1,4 @@
+import imagensLocais from "@/data/quiz-imagens.json";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import {
